@@ -4,7 +4,16 @@ onmessage=async({data})=>{
  try{
   const engine=await initSqlJs();
   db=new engine.Database();
-  const response=await fetch('andmebaas.sql'); if(!response.ok) throw Error('Andmebaasi laadimine ebaõnnestus.'); db.run(await response.text()); setupBookings(db,data.shift,data.bookings); if(data.step>=3){ postMessage(runStationTask(db,data)); return; }
+  const response=await fetch('andmebaas.sql'); if(!response.ok) throw Error('Andmebaasi laadimine ebaõnnestus.'); db.run(await response.text()); setupBookings(db,data.shift,data.bookings); if(data.inspect){
+    for(const row of data.shift.rows) db.run('INSERT INTO rongid VALUES (?,?,?)',row);
+    const tables={};
+    for(const name of ['rongid','jaamad','broneeringud']){
+      tables[name]=db.exec('SELECT * FROM '+name)[0];
+    }
+    postMessage({tables});
+    return;
+  }
+  if(data.step>=3){ postMessage(runStationTask(db,data)); return; }
   const s=data.shift;
   const ids=data.step===0?s.projection:data.step===1?[0,1,2]:[1,2];
   function expected(rows){

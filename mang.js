@@ -48,7 +48,39 @@ function drawBoard(){
 }
 
 function save(){try{localStorage.setItem(key,JSON.stringify({...state,version:2}));byId('save').textContent='Salvestatud selles brauseris';}catch{byId('save').textContent='Brauseris salvestamine pole saadaval';}}
+function resultTable(data){
+ const table=document.createElement('table'),head=table.createTHead().insertRow(),body=table.createTBody();data.columns.forEach(c=>{const th=document.createElement('th');th.textContent=c;head.append(th);});data.values.forEach(r=>{const tr=body.insertRow();r.forEach(v=>tr.insertCell().textContent=v??'NULL');});
+ return table;
+}
+let previewWorker;
+function refreshTables(){
+ if(previewWorker) previewWorker.terminate();
+ const opened=[...document.querySelectorAll('#table-help details[open]')];
+ if(!opened.length) return;
+ const worker=new Worker('worker.js');
+ previewWorker=worker;
+ for(const panel of opened) panel.querySelector('.table-preview').textContent='Laadin tabelit…';
+ function finish(tables){
+   if(previewWorker!==worker) return;
+   worker.terminate();
+   previewWorker=null;
+   for(const panel of opened){
+     const preview=panel.querySelector('.table-preview');
+     const data=tables?.[panel.dataset.table];
+     if(!data){
+       preview.textContent=tables?'Tabelis pole veel ridu.':'Tabeli laadimine ebaõnnestus. Sule tabel ja ava uuesti.';
+       continue;
+     }
+     preview.replaceChildren(resultTable(data));
+   }
+ }
+ worker.onmessage=({data})=>finish(data.tables);
+ worker.onerror=()=>finish();
+ worker.postMessage({inspect:true,shift:state.shift,bookings:state.practice ? practiceBookings() : state.bookings});
+}
+for(const panel of document.querySelectorAll('#table-help details')) panel.addEventListener('toggle',refreshTables);
 function display(){
+ refreshTables();
  drawBoard();const lessons=[...lessonsFor(state.shift),...extraLessons(state.shift)];const total=lessons.length;const l=lessons[state.step];byId('progress').textContent=(state.done?total:state.step)+' / '+total+' ülesannet läbitud';
  byId('number').textContent=state.done?'Vahetus lõppenud':'Ülesanne '+(state.step+1)+' / '+total;
  byId('title').textContent=state.done?'Head ööd, jaamakorraldaja!':l.title;
@@ -85,7 +117,7 @@ byId('run').onclick=()=>{
  const timer=setTimeout(()=>{end();byId('feedback').textContent='Päring võttis liiga kaua aega. Proovi lühemat päringut.';},8000);active=end;
  worker.onerror=()=>{end();byId('feedback').textContent='SQL-i töölaud ei käivitunud. Ava fail Chrome’is või Edge’is.';};
  worker.onmessage=({data})=>{end();if(data.error){byId('feedback').textContent=errorMessage(data.error);return;}
- const table=document.createElement('table'),head=table.createTHead().insertRow(),body=table.createTBody();data.columns.forEach(c=>{const th=document.createElement('th');th.textContent=c;head.append(th);});data.values.forEach(r=>{const tr=body.insertRow();r.forEach(v=>tr.insertCell().textContent=v??'NULL');});
+ const table=resultTable(data);
  byId('output').replaceChildren(table);byId('ticket').hidden=false;
  byId('feedback').textContent=data.correct?'Õige! Päring leidis soovitud tulemuse.':data.reason;
  if(data.correct){
