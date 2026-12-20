@@ -18,7 +18,7 @@ Oled õhtuses vahetuses jaamakorraldaja. Sinu eesmärk on leida reisijale õige 
 
 Pärast kolmandat ülesannet võtab sinuga ühendust jaama infolaud. Kontrolli perroone, võrdle pileteid ja otsi väljumiste juurde jaamakoode. Seejärel otsusta oma päringu põhjal, millisesse sihtkohta lisada rühmapilet. Muudatused jäävad sinu vahetuse broneeringutesse. Lõpuks lisandub rühma üks inimene ning üks ootel koht tuleb vabastada.
 
-Kirjuta näiteks `SE` ja vajuta pakutud sõnale `SELECT`. Tabelite seosed leiad päringuabist. Sama tulemuse võib leida erinevate päringutega. Kui mõni nõutud SQL-i võte jäi proovimata, pakub mäng vahetuse lõpus vastava ülesande uuesti harjutusandmetel.
+Kirjuta näiteks `SE` ja kinnita pakutud sõna `SELECT` Tab- või Enter-klahviga. Kui sobivaid soovitusi on mitu, vali soovitud sõna üles- ja allanoolega ning kinnita see Tab- või Enter-klahviga. Soovituse võib endiselt valida ka hiirega. Tabelite seosed leiad päringuabist. Sama tulemuse võib leida erinevate päringutega. Kui mõni nõutud SQL-i võte jäi proovimata, pakub mäng vahetuse lõpus vastava ülesande uuesti harjutusandmetel.
 
 Pooleli jäänud mängu jätkamiseks ava sama aadress samas brauseris. Uue sõiduplaaniga alustamiseks vajuta „Alusta uuesti“ ja kinnita valik. Vahetuse lõpus kuvatakse „Head ööd, jaamakorraldaja!“.
 

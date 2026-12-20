@@ -152,13 +152,17 @@ function rememberSkills(sql,step){
 const input=byId('query'),suggestions=byId('suggestions');
 const words='SELECT DISTINCT FROM WHERE AND OR IN LIKE ORDER BY ASC DESC LIMIT INNER JOIN ON COUNT SUM GROUP INSERT INTO VALUES UPDATE SET DELETE'.split(' ').concat(['rongid','jaamad','broneeringud','sihtkoht','valjumisaeg','perroon','jaamakood','nimi','pilet','kohti']);
 function suggest(){
+ const selected=suggestions.querySelector('button[aria-pressed="true"]')?.textContent;
  suggestions.replaceChildren();
  const prefix=input.value.slice(0,input.selectionStart);
  const match=prefix.match(/[a-z_]+$/i);
  if(!match)return;
  const options=prefix.trim()===match[0]?['SELECT','INSERT','UPDATE','DELETE']:words;
- for(const word of options.filter(w=>w.toUpperCase().startsWith(match[0].toUpperCase()) && w.toUpperCase()!==match[0].toUpperCase()).slice(0,5)){
+ const matches=options.filter(w=>w.toUpperCase().startsWith(match[0].toUpperCase()) && w.toUpperCase()!==match[0].toUpperCase()).slice(0,5);
+ const selectedIndex=Math.max(0,matches.indexOf(selected));
+ for(const [index,word] of matches.entries()){
    const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=word;
+   button.setAttribute('aria-pressed',String(index===selectedIndex));
    button.onclick=()=>{input.setRangeText(word+' ',prefix.length-match[0].length,prefix.length,'end');input.focus();input.dispatchEvent(new Event('input'));};
    suggestions.append(button);
  }
@@ -166,11 +170,27 @@ function suggest(){
 input.addEventListener('input',suggest);
 display();save();
 input.addEventListener('keydown', (event) => {
-  if (event.key !== 'Tab' && event.key !== 'Enter') return;
   if (event.shiftKey || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
 
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    suggest();
+    const buttons = [...suggestions.querySelectorAll('button')];
+    if (!buttons.length) return;
+
+    const currentIndex = buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+    const direction = event.key === 'ArrowDown' ? 1 : -1;
+    const nextIndex = currentIndex < 0
+      ? (direction > 0 ? 0 : buttons.length - 1)
+      : (currentIndex + direction + buttons.length) % buttons.length;
+    buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === nextIndex)));
+    event.preventDefault();
+    return;
+  }
+
+  if (event.key !== 'Tab' && event.key !== 'Enter') return;
+
   suggest();
-  const button = suggestions.querySelector('button');
+  const button = suggestions.querySelector('button[aria-pressed="true"]') || suggestions.querySelector('button');
   if (!button) return;
 
   event.preventDefault();
