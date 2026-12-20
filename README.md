@@ -40,3 +40,78 @@ Pooleli jäänud mängu jätkamiseks ava sama aadress samas brauseris. Uue sõid
 ## Käivitamine
 
 Mäng kasutab brauseris töötavat SQLite 3.45.2 andmebaasi (sql.js). Iga mängija kasutab oma vahetuse andmeid. Serveeri hoidla faile staatilise veebiserveriga. Kohalikuks proovimiseks käivita hoidla kaustas `python -m http.server 8000` ning ava brauseris `http://localhost:8000/`.
+
+
+## Ühe vahetuse läbimäng
+
+### Mängu algus
+
+Vahetuse alguses on näha õhtune sõiduplaan ja esimene ülesanne.
+
+![Õhtuse vahetuse algus](kuvatommised/mangu-algus.png)
+
+### Ülesanne 1
+
+SELECT ja FROM kuvavad rongide sihtkohad, väljumisajad ja perroonid.
+
+![Ülesande 1 päring ja mängu tagasiside](kuvatommised/ulesanne-1.png)
+
+### Ülesanne 2
+
+WHERE perroon = 3 jätab tabelisse ainult kolmandalt perroonilt väljuvad rongid.
+
+![Ülesande 2 päring ja mängu tagasiside](kuvatommised/ulesanne-2.png)
+
+### Ülesanne 3
+
+AND seob sihtkoha ja kellaaja tingimused. ORDER BY ja LIMIT leiavad esimese sobiva Tartu rongi pärast kella 18.57.
+
+![Ülesande 3 päring ja mängu tagasiside](kuvatommised/ulesanne-3.png)
+
+### Ülesanne 4
+
+IN valib Tartu ja Viljandi väljumised. DISTINCT näitab iga kasutatavat perrooni ühe korra.
+
+![Ülesande 4 päring ja mängu tagasiside](kuvatommised/ulesanne-4.png)
+
+### Ülesanne 5
+
+LIKE otsib piletinumbri algust. OR lubab nii R- kui ka AEG-algusega piletid.
+
+![Ülesande 5 päring ja mängu tagasiside](kuvatommised/ulesanne-5.png)
+
+### Ülesanne 6
+
+INNER JOIN seob rongi sihtkoha ON-tingimuse abil jaama nimega, et kuvada väljumisaja kõrval jaamakood.
+
+![Ülesande 6 päring ja mängu tagasiside](kuvatommised/ulesanne-6.png)
+
+### Ülesanne 7
+
+GROUP BY rühmitab broneeringud sihtkoha järgi. COUNT loendab piletid ja SUM liidab kohad. Selle järgi saab valida rühmale sihtkoha.
+
+![Ülesande 7 päring ja mängu tagasiside](kuvatommised/ulesanne-7.png)
+
+### Ülesanne 8
+
+INSERT lisab eelmise päringu põhjal Tartusse kahe kohaga rühmapileti ÖÖ-7.
+
+![Ülesande 8 päring ja mängu tagasiside](kuvatommised/ulesanne-8.png)
+
+### Ülesanne 9
+
+UPDATE suurendab pileti ÖÖ-7 kohtade arvu kahelt kolmele.
+
+![Ülesande 9 päring ja mängu tagasiside](kuvatommised/ulesanne-9.png)
+
+### Ülesanne 10
+
+DELETE eemaldab aegunud pileti AEG-1. Teiste reisijate broneeringud jäävad tabelisse.
+
+![Ülesande 10 päring ja mängu tagasiside](kuvatommised/ulesanne-10.png)
+
+### Mängu lõpp
+
+Teade „Head ööd, jaamakorraldaja!“ kinnitab, et kõik kümme ülesannet on läbitud.
+
+![Lõppenud vahetuse teade](kuvatommised/mangu-lopp.png)
