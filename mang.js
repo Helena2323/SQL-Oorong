@@ -165,3 +165,14 @@ function suggest(){
 }
 input.addEventListener('input',suggest);
 display();save();
+input.addEventListener('keydown', (event) => {
+  if (event.key !== 'Tab' && event.key !== 'Enter') return;
+  if (event.shiftKey || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+
+  suggest();
+  const button = suggestions.querySelector('button');
+  if (!button) return;
+
+  event.preventDefault();
+  button.click();
+});
