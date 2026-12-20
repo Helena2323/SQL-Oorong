@@ -1,5 +1,7 @@
 # SQL Öörong
 
+[Ava SQL Öörongi mäng](https://oorong.helenavotti.me/)
+
 Oled õhtuses vahetuses jaamakorraldaja. Sinu eesmärk on leida reisijale õige rong ja perroon. Kasutad selleks väljamõeldud sõiduplaani ja kirjutad SQL-päringud ise.
 
 ## Kuidas mängida
