@@ -170,6 +170,12 @@ function suggest(){
 input.addEventListener('input',suggest);
 display();save();
 input.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && !event.isComposing) {
+    event.preventDefault();
+    byId('run').click();
+    return;
+  }
+
   if (event.shiftKey || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
 
   if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
